@@ -1,0 +1,30 @@
+singles-haiku: Do two identical arms look the same, and does an instruction to answer tersely save anything? (haiku, effort high)
+
+arm          runs  passed  checks   $/run  requests  read  written  output  peak ctx  before edit  sec  warm start
+-----------  ----  ------  ------  ------  --------  ----  -------  ------  --------  -----------  ---  ----------
+plain          19   19/19  100.0%  0.0251      11.1  330k    39.0k   22.7k     46.2k         15.3   99  19/19, 85%
+plain-again    19   19/19  100.0%  0.0215      11.8  322k    36.7k   21.9k     43.5k         14.0   98  18/19, 80%
+terse          19   19/19  100.0%  0.0188      11.3  289k    33.3k   18.4k     40.3k         14.1   83  18/19, 81%
+
+Averages per run. "before edit": tool calls before the first edit. "warm start": runs whose first request found a cache, and how much of it.
+Comparisons below use cost at an empty cache, so a run is not rewarded for starting after another one.
+
+Compared with "plain" (97.5% intervals, adjusted for 2 comparisons):
+
+plain-again: NOT ENOUGH DATA (1 RUN PER TASK, AT LEAST 3 NEEDED)
+  cost      -9.1% (-37.0% to +13.6%), 8 tasks, 1+ runs each
+  passed    19/19 against 19/19: +0.0 points (-20.9 to +20.9)
+  checks    equal so far, too few differences for an interval
+  per task  bughunt-returns +15.3%, bughunt-sla -7.1%, feature-price-import +4.8%, feature-query +4.6%, log-incident -59.1%, misleading-vat -5.5%, refactor-statement -6.3%, rename-assignee +10.0%
+
+terse: NOT ENOUGH DATA (2 RUNS PER TASK, AT LEAST 3 NEEDED)
+  cost      -16.9% (-40.5% to +3.1%), 8 tasks, 2+ runs each
+  passed    19/19 against 19/19: +0.0 points (-20.9 to +20.9)
+  checks    equal so far, too few differences for an interval
+  per task  bughunt-returns -10.0%, bughunt-sla -15.2%, feature-price-import -13.5%, feature-query -11.2%, log-incident -60.5%, misleading-vat -2.6%, refactor-statement +8.6%, rename-assignee -6.8%
+
+Notes:
+  plain: 1 run(s) used a path outside their folder, look at the raw logs
+  plain-again: 2 run(s) used a path outside their folder, look at the raw logs
+  terse: 1 run(s) used a path outside their folder, look at the raw logs
+  plain-again: 2 run(s) not counted (checker error)

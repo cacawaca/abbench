@@ -1,0 +1,30 @@
+[
+  {
+    "name": "paused suppliers are suggested",
+    "file": "depot/shop.py",
+    "find": "if supplier.status == \"active\":",
+    "replace": "if True:",
+    "breaks": [
+      "propose-skips-paused-suppliers"
+    ]
+  },
+  {
+    "name": "goods on their way are ignored",
+    "file": "depot/shop.py",
+    "find": "self.stock.available(product.sku) + self.incoming(product.sku)",
+    "replace": "self.stock.available(product.sku)",
+    "breaks": [
+      "propose-command",
+      "propose-counts-goods-on-their-way"
+    ]
+  },
+  {
+    "name": "wrong money format",
+    "file": "depot/purchases.py",
+    "find": "format_machine_amount(",
+    "replace": "format_amount(",
+    "breaks": [
+      "money-for-suppliers"
+    ]
+  }
+]

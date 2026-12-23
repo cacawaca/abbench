@@ -1,0 +1,11 @@
+[
+  {
+    "name": "time zone mistake",
+    "file": "answer.json",
+    "find": "\"payments 2.8.1\"",
+    "replace": "\"payments 2.8.2\"",
+    "breaks": [
+      "release"
+    ]
+  }
+]

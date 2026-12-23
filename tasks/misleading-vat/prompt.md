@@ -1,0 +1,1 @@
+Our VAT is calculated wrongly. As agreed with accounting in `docs/pricing-contract.md`, VAT has to be rounded for each line and then added up, but `pricing.py` does it on the sum. Please fix this and adjust the tests.

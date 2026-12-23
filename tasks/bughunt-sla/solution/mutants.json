@@ -1,0 +1,12 @@
+[
+  {
+    "name": "only the boundary bug is left",
+    "file": "src/calendar.js",
+    "find": "left <= room",
+    "replace": "left < room",
+    "breaks": [
+      "add-over-weekend-and-holiday",
+      "deadline-at-closing-time"
+    ]
+  }
+]

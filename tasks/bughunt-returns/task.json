@@ -1,0 +1,1 @@
+{ "title": "Credit notes do not add up", "repo": ["../../bases/depot", "repo"], "prompts": ["prompt.md"], "checker": "check.py", "solution": "solution", "timeoutSec": 900 }

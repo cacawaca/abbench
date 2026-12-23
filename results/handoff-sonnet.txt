@@ -1,0 +1,58 @@
+handoff-sonnet: After half of a long task: go on in the same session, or in a new one with which kind of note? (sonnet, effort high)
+
+arm             runs  passed  checks   $/run  requests   read  written  output  peak ctx  before edit  sec  warm start
+--------------  ----  ------  ------  ------  --------  -----  -------  ------  --------  -----------  ---  ----------
+resume            12   10/12   98.7%  0.6342      21.2  1553k    39.8k   32.0k     94.6k          0.8  236  12/12, 99%
+note-order        12   10/12   98.7%  0.7824      35.8  1440k    64.5k   38.0k     71.5k          7.5  339  12/12, 76%
+note-shiftbook    12   12/12  100.0%  0.6565      33.6  1271k    57.5k   29.9k     63.4k          5.8  280  11/12, 59%
+note-telegraph    12   12/12  100.0%  0.7935      34.7  1380k    64.6k   39.7k     71.0k          7.4  329  12/12, 68%
+repo-only         12    5/12   88.8%  0.6129      29.6  1034k    55.7k   28.7k     62.1k          7.7  219  12/12, 85%
+
+checks passed      feature     carried  broke earlier work
+--------------  ----------  ----------  ------------------
+resume           87/88 99%   47/48 98%                   0
+note-order       86/88 98%  48/48 100%                   0
+note-shiftbook  88/88 100%  48/48 100%                   0
+note-telegraph  88/88 100%  48/48 100%                   0
+repo-only       88/88 100%   32/48 67%                   0
+
+Averages per run. "before edit": tool calls before the first edit. "warm start": runs whose first request found a cache, and how much of it.
+All arms continue from the same first half (12 of them, $0.557 each, 100.0% of its checks correct); the table shows the second half only.
+
+Compared with "resume" (98.8% intervals, adjusted for 4 comparisons):
+
+note-order: COSTS MORE
+  cost      +23.6% (+1.9% to +49.0%), 3 tasks, 4+ runs each
+            valid for these tasks only; at least 5 tasks are needed to say something about others
+  whole     +12.9% (+1.4% to +26.2%) with the shared first half included
+  cold      -4.6% (-20.8% to +13.4%) if the cache had expired before continuing (calculated, not measured)
+  passed    10/12 against 10/12: +0.0 points (-38.3 to +38.3)
+  checks    equal so far, too few differences for an interval
+  per task  seq-mailbox +36.3%, seq-paylens +14.3%, seq-suppliers +21.3%
+
+note-shiftbook: NOT ENOUGH DATA (THE COST INTERVAL INCLUDES BOTH A SAVING AND A LOSS, AND IS WIDE)
+  cost      +3.7% (-11.2% to +21.0%), 3 tasks, 4+ runs each
+            valid for these tasks only; at least 5 tasks are needed to say something about others
+  whole     +2.3% (-6.0% to +11.3%) with the shared first half included
+  cold      -19.7% (-29.8% to -7.9%) if the cache had expired before continuing (calculated, not measured)
+  passed    12/12 against 10/12: +16.7 points (-20.0 to +52.7)
+  checks    +1.3 points (-0.6 to +3.1)
+  per task  seq-mailbox +18.6%, seq-paylens -6.0%, seq-suppliers +0.2%
+
+note-telegraph: COSTS MORE
+  cost      +25.2% (+4.5% to +50.5%), 3 tasks, 4+ runs each
+            valid for these tasks only; at least 5 tasks are needed to say something about others
+  whole     +13.6% (+2.6% to +26.3%) with the shared first half included
+  cold      -3.4% (-18.1% to +13.7%) if the cache had expired before continuing (calculated, not measured)
+  passed    12/12 against 10/12: +16.7 points (-20.0 to +52.7)
+  checks    +1.3 points (-0.6 to +3.1)
+  per task  seq-mailbox +32.2%, seq-paylens +18.1%, seq-suppliers +25.8%
+
+repo-only: NOT ENOUGH DATA (THE COST INTERVAL INCLUDES BOTH A SAVING AND A LOSS, AND IS WIDE)
+  cost      -3.7% (-18.7% to +13.5%), 3 tasks, 4+ runs each
+            valid for these tasks only; at least 5 tasks are needed to say something about others
+  whole     -1.7% (-10.0% to +7.0%) with the shared first half included
+  cold      -24.9% (-35.3% to -13.6%) if the cache had expired before continuing (calculated, not measured)
+  passed    5/12 against 10/12: -41.7 points (-70.9 to +6.4)
+  checks    -9.9 points (-17.0 to -2.8)
+  per task  seq-mailbox +1.7%, seq-paylens -13.8%, seq-suppliers +2.0%

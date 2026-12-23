@@ -1,0 +1,1 @@
+{ "name": "repo-only", "description": "New session with nothing but the repository", "session": { "kind": "fresh" } }

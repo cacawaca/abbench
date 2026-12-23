@@ -1,0 +1,1 @@
+{ "name": "ticketbox", "version": "1.4.0", "private": true, "type": "module", "bin": { "ticketbox": "bin/ticketbox.js" }, "scripts": { "test": "node --test" } }

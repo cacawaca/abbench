@@ -1,0 +1,3 @@
+{ "name": "terse-sonnet", "question": "Does an instruction to answer tersely save anything?", "model": "sonnet", "effort": "high",
+  "tasks": ["../tasks/bughunt-returns", "../tasks/bughunt-sla", "../tasks/feature-price-import", "../tasks/feature-query", "../tasks/refactor-statement", "../tasks/log-incident", "../tasks/rename-assignee", "../tasks/misleading-vat"],
+  "arms": ["../arms/plain.json", "../arms/terse.json"], "baseline": "plain", "reps": 3, "maxUsdPerCall": 1.5 }

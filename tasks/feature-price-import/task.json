@@ -1,0 +1,1 @@
+{ "title": "Import price lists", "repo": ["../../bases/depot"], "prompts": ["prompt.md"], "checker": "check.py", "solution": "solution", "timeoutSec": 900 }

@@ -1,0 +1,1 @@
+{ "name": "note-order", "description": "New session with a note in a strict short format", "session": { "kind": "handoff", "notePrompt": "../prompts/note-order.md" } }

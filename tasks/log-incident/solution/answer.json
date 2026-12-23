@@ -1,0 +1,8 @@
+{
+  "release": "payments 2.8.1",
+  "first_failure": "p-fe3084e0",
+  "common": "amounts from 1000.00 on, which are sent with a thousands separator",
+  "payments_lost": 50,
+  "customers": 45,
+  "amount_lost": 13170562
+}

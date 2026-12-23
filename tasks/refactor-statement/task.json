@@ -1,0 +1,1 @@
+{ "title": "Split up the customer statement", "repo": ["../../bases/depot", "repo"], "prompts": ["prompt.md"], "checker": "check.py", "solution": "solution", "timeoutSec": 900 }

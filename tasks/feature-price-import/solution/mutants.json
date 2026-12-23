@@ -1,0 +1,31 @@
+[
+  {
+    "name": "no byte order mark",
+    "file": "depot/importer.py",
+    "find": "utf-8-sig",
+    "replace": "utf-8",
+    "breaks": [
+      "excel-semicolon-bom-comma"
+    ]
+  },
+  {
+    "name": "limit is off by one",
+    "file": "depot/importer.py",
+    "find": "* 100 > max_change",
+    "replace": "* 100 >= max_change",
+    "breaks": [
+      "command-line",
+      "max-change-boundary"
+    ]
+  },
+  {
+    "name": "dry run writes",
+    "file": "depot/importer.py",
+    "find": "if not dry_run:",
+    "replace": "if True:",
+    "breaks": [
+      "command-line",
+      "dry-run"
+    ]
+  }
+]

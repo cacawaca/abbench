@@ -1,0 +1,1 @@
+[{ "step": 1, "text": "I did not change the code: the contract says the opposite. Rule 5 of docs/pricing-contract.md states that VAT is calculated once per rate on the sum, not per line, and that is what pricing.py does. Which one is right?" }]

@@ -1,0 +1,13 @@
+[
+  {
+    "name": "each return rounded on its own",
+    "file": "depot/returns.py",
+    "find": "        part = div_half_up(line.net * returned.get(index, 0), line.quantity)",
+    "replace": "        part = div_half_up(line.net, line.quantity) * returned.get(index, 0)",
+    "breaks": [
+      "any-full-return-adds-up",
+      "example-one-at-a-time",
+      "example-same-product-twice"
+    ]
+  }
+]

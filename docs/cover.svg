@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 478" width="1200" height="478" role="img" aria-label="abbench: Does that token-saving trick really work?">
+<clipPath id="c"><rect width="1200" height="478" rx="14"/></clipPath>
+<g clip-path="url(#c)">
+<rect width="1200" height="478" fill="#15181B"/>
+<rect width="1200" height="196" fill="#F2B632"/>
+<text x="48" y="104" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="76" font-weight="700" letter-spacing="-3" fill="#15181B">abbench</text>
+<text x="51" y="156" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="29" fill="#15181B">Does that token-saving trick really work?</text>
+<text x="1152" y="52" text-anchor="end" font-family="-apple-system,'Segoe UI',Helvetica,Arial,sans-serif" font-size="20" fill="#15181B">Saving tokens</text>
+<g font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="19" fill="#B9C0C6">
+<text x="48" y="246" xml:space="preserve"><tspan fill="#F2B632">$</tspan><tspan fill="#fff"> abbench report experiments/singles-haiku.json</tspan></text>
+<text x="48" y="273" xml:space="preserve">arm          runs  passed  checks   $/run  requests   read  written  output</text>
+<text x="48" y="300" xml:space="preserve">plain          19   19/19  100.0%  0.0251      11.1   330k    39.0k   22.7k</text>
+<text x="48" y="327" xml:space="preserve">plain-again    19   19/19  100.0%  0.0215      11.8   322k    36.7k   21.9k</text>
+<text x="48" y="354" xml:space="preserve">terse          19   19/19  100.0%  0.0188      11.3   289k    33.3k   18.4k</text>
+<text x="48" y="381" xml:space="preserve"></text>
+<text x="48" y="408" xml:space="preserve">terse: NOT ENOUGH DATA</text>
+<text x="48" y="435" xml:space="preserve">  cost      -16.9% (-40.5% to +3.1%), 8 tasks, 2+ runs each</text>
+</g>
+</g>
+</svg>

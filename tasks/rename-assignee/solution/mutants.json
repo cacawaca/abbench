@@ -1,0 +1,21 @@
+[
+  {
+    "name": "history not converted",
+    "file": "src/store.js",
+    "find": "h.field === 'agent'",
+    "replace": "false",
+    "breaks": [
+      "version-1-files"
+    ]
+  },
+  {
+    "name": "old queries broken",
+    "file": "src/query.js",
+    "find": "  agent: (t) =>",
+    "replace": "  agentx: (t) =>",
+    "breaks": [
+      "original-tests",
+      "queries-new-and-old"
+    ]
+  }
+]

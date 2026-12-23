@@ -1,0 +1,24 @@
+{
+  "name": "handoff-sonnet",
+  "question": "After half of a long task: go on in the same session, or in a new one with which kind of note?",
+  "model": "sonnet",
+  "effort": "high",
+  "tasks": [
+    "../tasks/seq-suppliers",
+    "../tasks/seq-mailbox",
+    "../tasks/seq-paylens"
+  ],
+  "arms": [
+    "../arms/resume.json",
+    "../arms/note-order.json",
+    "../arms/note-telegraph.json",
+    "../arms/note-shiftbook.json",
+    "../arms/repo-only.json"
+  ],
+  "baseline": "resume",
+  "reps": 4,
+  "sharedStart": true,
+  "quality": "score",
+  "margin": 0.05,
+  "maxUsdPerCall": 1
+}

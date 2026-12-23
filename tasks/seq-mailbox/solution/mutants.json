@@ -1,0 +1,5 @@
+[
+  { "name": "automatic mail to vip customers", "file": "src/mail.js", "find": "if (customer?.plan === 'vip') return null;", "replace": "", "breaks": ["no-automatic-mail-to-vip", "no-reminders-to-vip"] },
+  { "name": "addresses on the public screen", "file": "src/digest.js", "find": "publicName(desk, ticket.from)", "replace": "ticket.from", "breaks": ["digest", "digest-shows-no-addresses"] },
+  { "name": "case matters when merging", "file": "src/desk.js", "find": "!sameAddress(keep.from, other.from)", "replace": "keep.from !== other.from", "breaks": ["merge-ignores-case-of-addresses"] }
+]

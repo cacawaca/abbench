@@ -1,0 +1,1 @@
+{ "title": "Rename the agent of a ticket to assignee", "repo": ["../../bases/ticketbox"], "prompts": ["prompt.md"], "checker": "check.mjs", "solution": "solution", "timeoutSec": 900 }

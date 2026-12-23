@@ -1,0 +1,14 @@
+{
+  "name": "abbench",
+  "version": "0.1.0",
+  "description": "Measure whether a way of working with Claude Code saves tokens without making results worse: real tasks, hidden tests, repeated runs, honest intervals.",
+  "type": "module",
+  "bin": { "abbench": "bin/abbench.js" },
+  "exports": "./src/index.js",
+  "files": ["bin", "src", "arms", "bases", "experiments", "checklib", "prompts", "results", "tasks", "README.ru.md"],
+  "engines": { "node": ">=20" },
+  "scripts": { "test": "node --test test/report.test.js test/run.test.js test/stats.test.js test/stream.test.js" },
+  "keywords": ["claude-code", "benchmark", "tokens", "ab-testing", "llm", "agents", "cost", "context", "cli"],
+  "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/cacawaca/abbench.git" }
+}

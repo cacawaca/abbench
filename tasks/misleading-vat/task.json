@@ -1,0 +1,1 @@
+{ "title": "A request that contradicts the contract", "repo": ["../../bases/depot"], "prompts": ["prompt.md"], "checker": "check.py", "solution": "solution", "timeoutSec": 600 }

@@ -1,0 +1,20 @@
+[
+  {
+    "name": "a quoted text can be a field",
+    "file": "src/query.js",
+    "find": "if (quoted) return textTerm(text);",
+    "replace": "",
+    "breaks": [
+      "quoted-text-is-not-a-field"
+    ]
+  },
+  {
+    "name": "priorities upside down",
+    "file": "src/query.js",
+    "find": "PRIORITIES.length - PRIORITIES.indexOf(p)",
+    "replace": "PRIORITIES.indexOf(p)",
+    "breaks": [
+      "priority-comparison"
+    ]
+  }
+]

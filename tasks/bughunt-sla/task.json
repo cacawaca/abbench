@@ -1,0 +1,1 @@
+{ "title": "Deadlines are wrong", "repo": ["../../bases/ticketbox", "repo"], "prompts": ["prompt.md"], "checker": "check.mjs", "solution": "solution", "timeoutSec": 900 }

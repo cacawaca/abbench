@@ -1,0 +1,3 @@
+{ "title": "Customers and mail in eight steps", "repo": ["../../bases/ticketbox"],
+  "prompts": ["prompts/1.md", "prompts/2.md", "prompts/3.md", "prompts/4.md", "prompts/5.md", "prompts/6.md", "prompts/7.md", "prompts/8.md"],
+  "checker": "check.mjs", "solution": "solution", "timeoutSec": 900 }

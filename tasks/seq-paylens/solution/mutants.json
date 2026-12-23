@@ -1,0 +1,31 @@
+[
+  {
+    "name": "hours in UTC",
+    "file": "paylens/reports.py",
+    "find": "timedelta(hours=3)",
+    "replace": "timedelta(hours=0)",
+    "breaks": [
+      "by-hour-in-the-time-of-finance",
+      "daily-in-the-time-of-finance"
+    ]
+  },
+  {
+    "name": "test card is listed",
+    "file": "paylens/reports.py",
+    "find": " or is_test_card(exchange)",
+    "replace": "",
+    "breaks": [
+      "daily-without-the-test-card",
+      "problems-without-the-test-card"
+    ]
+  },
+  {
+    "name": "customer numbers in full",
+    "file": "paylens/export.py",
+    "find": "mask_customer(p.customer),",
+    "replace": "p.customer,",
+    "breaks": [
+      "refused-hides-customers"
+    ]
+  }
+]

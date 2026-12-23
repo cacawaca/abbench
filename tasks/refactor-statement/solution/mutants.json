@@ -1,0 +1,22 @@
+[
+  {
+    "name": "name not escaped",
+    "file": "depot/statement.py",
+    "find": "html.escape(s.customer.name)",
+    "replace": "s.customer.name",
+    "breaks": [
+      "hide-settled-is-the-same",
+      "html-is-the-same",
+      "negative-balance"
+    ]
+  },
+  {
+    "name": "order of the error checks",
+    "file": "depot/statement.py",
+    "find": "    if start and end and start > end:\n        raise InvalidInput(\"the start is after the end\")\n    return",
+    "replace": "    return",
+    "breaks": [
+      "errors-in-the-same-order"
+    ]
+  }
+]
