@@ -21,6 +21,14 @@ test('paths outside the run folder are noticed, in shell commands too', () => {
   assert.equal(outside({ command: 'cat ~/.claude/settings.json' }), 1);
 });
 
+test('the copy of another run is noticed when all of them are in /tmp', { skip: process.platform === 'win32' && '/tmp is the private folder of a run here' }, () => {
+  const count = (input) => countOutside([{ input }], ['/tmp/projects/a1/r', '/tmp/projects/a1/t']);
+  assert.equal(count({ command: 'cat /tmp/projects/a1/r/x.js' }), 0);
+  assert.equal(count({ command: 'cat /tmp/projects/a1/t/x.js' }), 0);
+  assert.equal(count({ command: 'python /tmp/x.py' }), 0);
+  assert.equal(count({ command: 'cat /tmp/projects/b2/r/x.js' }), 1);
+});
+
 const usage = (input, write, read) => ({ input_tokens: input, cache_creation_input_tokens: write, cache_read_input_tokens: read, output_tokens: 1, cache_creation: { ephemeral_1h_input_tokens: write, ephemeral_5m_input_tokens: 0 } });
 const line = (o) => JSON.stringify(o);
 

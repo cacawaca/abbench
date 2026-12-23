@@ -79,18 +79,23 @@ function collectTools(events) {
 }
 
 const plainPath = (p) => p.replace(/\\+/g, '/').replace(/^\/([a-z])\//i, '$1:/').toLowerCase();
-const ABSOLUTE = /(?:^|[\s"'=(])((?:[a-z]:[\\/]|\/(?:[a-z]|home|users|tmp|var)\/|~\/|\$HOME)[^\s"';|&)<>]*)/gi;
+/** Absolute paths in a shell command. Not every one: /dev/null or /usr/bin say nothing about isolation. */
+const absolute = (work) => new RegExp(`(?:^|[\\s"'=(])((?:[a-z]:[\\\\/]|/(?:[a-z]|home|users|tmp|var)/|~/|\\$HOME|${work.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}/)[^\\s"';|&)<>]*)`, 'gi');
 
 /** Tool calls that name a place outside the run folder and its temp folder: a sign that a run was not isolated. */
 export function countOutside(tools, roots) {
   const allowed = roots.filter(Boolean).map((r) => plainPath(path.resolve(r)));
   if (!allowed.length) return 0;
-  const inside = (p) => /^\/tmp\//i.test(p) || allowed.some((root) => plainPath(p) === root || plainPath(p).startsWith(`${root}/`));
+  const within = (p, folder) => p === folder || p.startsWith(`${folder}/`);
+  // Files in /tmp are harmless, but on Linux the copies of the other runs can lie there too: <work>/<run>/r.
+  const work = path.posix.dirname(path.posix.dirname(allowed[0]));
+  const places = absolute(work);
+  const inside = (p) => allowed.some((root) => within(plainPath(p), root)) || (/^\/tmp\//i.test(p) && !within(plainPath(p), work));
   return tools.filter(({ input }) => {
     const target = input.file_path ?? input.path;
     if (typeof target === 'string') return !inside(path.resolve(roots[0], target));
     if (typeof input.command !== 'string') return false;
-    return [...input.command.matchAll(ABSOLUTE)].some((m) => !inside(m[1]));
+    return [...input.command.matchAll(places)].some((m) => !inside(m[1]));
   }).length;
 }
 
