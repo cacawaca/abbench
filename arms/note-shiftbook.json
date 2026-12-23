@@ -1,5 +1,5 @@
 {
   "name": "note-shiftbook",
   "description": "New session with the hand-over that shiftbook writes from the transcript, without a model call",
-  "session": { "kind": "script", "command": ["node", "../../shiftbook/bin/shiftbook.js", "handover", "--print", "--session", "{transcript}", "--project", "{repo}"] }
+  "session": { "kind": "script", "command": ["node", "../../shiftbook/cli/shiftbook.js", "handover", "--print", "--session", "{transcript}", "--project", "{repo}"] }
 }
